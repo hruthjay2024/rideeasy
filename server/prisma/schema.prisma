@@ -1,0 +1,106 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String    @id @default(uuid())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         String    // "rider" | "driver"
+  phone        String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  driverProfile Driver?
+  ridesRequested Ride[]   @relation("RiderRides")
+  ridesDriven   Ride[]   @relation("DriverRides")
+  ratingsGiven  Rating[] @relation("RatingsGiven")
+  ratingsReceived Rating[] @relation("RatingsReceived")
+
+  @@map("users")
+}
+
+model Driver {
+  id            String   @id @default(uuid())
+  userId        String   @unique
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  vehicleMake   String
+  vehicleModel  String
+  plateNumber   String
+  licenseNumber String
+  isOnline      Boolean  @default(false)
+  currentLat    Float    @default(12.9716)
+  currentLng    Float    @default(77.5946)
+  ratingAvg     Float    @default(5.0)
+  totalRides    Int      @default(0)
+
+  @@map("drivers")
+}
+
+model Ride {
+  id             String    @id @default(uuid())
+  riderId        String
+  rider          User      @relation("RiderRides", fields: [riderId], references: [id])
+  driverId       String?
+  driver         User?     @relation("DriverRides", fields: [driverId], references: [id])
+  
+  pickupAddress  String
+  dropoffAddress String
+  pickupLat      Float
+  pickupLng      Float
+  dropoffLat     Float
+  dropoffLng     Float
+
+  status         String    // "requested" | "accepted" | "in_progress" | "completed" | "cancelled"
+  rideType       String    @default("standard") // "standard" | "auto" | "comfort" | "xl"
+  paymentMethod  String    @default("cash") // "cash" | "upi" | "card" | "netbanking" | "bank_transfer"
+  fare           Float
+  distanceKm     Float     @default(5.0)
+  durationMin    Int       @default(15)
+
+  requestedAt    DateTime  @default(now())
+  acceptedAt     DateTime?
+  startedAt      DateTime?
+  completedAt    DateTime?
+  cancelledAt    DateTime?
+
+  payments       Payment[]
+  ratings        Rating[]
+
+  @@map("rides")
+}
+
+model Payment {
+  id              String   @id @default(uuid())
+  rideId          String
+  ride            Ride     @relation(fields: [rideId], references: [id], onDelete: Cascade)
+  amount          Float
+  currency        String   @default("inr")
+  paymentMethod   String   @default("cash")
+  status          String   // "pending" | "succeeded" | "failed"
+  stripePaymentId String?
+  createdAt       DateTime @default(now())
+
+  @@map("payments")
+}
+
+model Rating {
+  id          String   @id @default(uuid())
+  rideId      String
+  ride        Ride     @relation(fields: [rideId], references: [id], onDelete: Cascade)
+  ratedById   String
+  ratedBy     User     @relation("RatingsGiven", fields: [ratedById], references: [id])
+  ratedUserId String
+  ratedUser   User     @relation("RatingsReceived", fields: [ratedUserId], references: [id])
+  score       Int      // 1 to 5
+  comment     String?
+  createdAt   DateTime @default(now())
+
+  @@map("ratings")
+}

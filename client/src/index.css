@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#090a0c] text-slate-100 font-sans selection:bg-[#ffd60a] selection:text-black;
+  }
+}
+
+/* Custom dark tile overlay for Leaflet Map with yellow route visibility */
+.dark-leaflet-map .leaflet-tile-container img {
+  filter: brightness(0.65) invert(1) contrast(1.25) hue-rotate(190deg) saturate(0.3);
+}
+
+/* Custom Leaflet popup styling */
+.leaflet-popup-content-wrapper {
+  background-color: #0d0f12 !important;
+  color: #f8fafc !important;
+  border: 1px solid #ffd60a44 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 12px 30px -5px rgba(0, 0, 0, 0.8) !important;
+}
+
+.leaflet-popup-tip {
+  background-color: #0d0f12 !important;
+}
+
+/* Bottom Sheet Overlay Panel Styling */
+.bottom-sheet-panel {
+  background: rgba(13, 15, 18, 0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 214, 10, 0.2);
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.7);
+}
+
+/* Custom Pulsing driver marker */
+.driver-marker-pulse {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.driver-marker-inner {
+  width: 38px;
+  height: 38px;
+  background-color: #ffd60a;
+  border: 3px solid #000000;
+  border-radius: 50%;
+  box-shadow: 0 0 18px #ffd60a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000;
+  transition: all 0.3s ease;
+}
+
+.glass-panel {
+  background: rgba(13, 15, 18, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 214, 10, 0.15);
+}
+
+.glass-panel-hover {
+  transition: all 0.2s ease-in-out;
+}
+.glass-panel-hover:hover {
+  background: rgba(20, 23, 29, 0.95);
+  border-color: rgba(255, 214, 10, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090a0c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b303c;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ffd60a;
+}
+
+
